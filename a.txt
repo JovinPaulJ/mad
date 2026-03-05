@@ -1,0 +1,761 @@
+pg 7  Design an Android application to create multiple activities.
+
+
+activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enter Your Name"
+        android:textSize="18sp"/>
+
+    <EditText
+        android:id="@+id/edtName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Name"
+        android:layout_marginTop="10dp"/>
+
+    <Button
+        android:id="@+id/btnNext"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Go to Second Activity"
+        android:layout_marginTop="20dp"/>
+</LinearLayout>
+	
+activity_second.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/txtResult"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:textStyle="bold"/>
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:layout_marginTop="20dp"/>
+</LinearLayout>
+
+
+MainActivity.java
+package com.example.multiactivity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText edtName;
+    Button btnNext;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        edtName = findViewById(R.id.edtName);
+        btnNext = findViewById(R.id.btnNext);
+
+        btnNext.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                String name = edtName.getText().toString();
+
+                Intent intent = new Intent(MainActivity.this, SecondActivity.class);
+                intent.putExtra("USERNAME", name);
+                startActivity(intent);
+            }
+        });
+    }
+}
+	
+
+
+SecondActivity.java
+package com.example.multiactivity;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class SecondActivity extends AppCompatActivity {
+
+    TextView txtResult;
+    Button btnBack;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_second);
+
+        txtResult = findViewById(R.id.txtResult);
+        btnBack = findViewById(R.id.btnBack);
+
+        String name = getIntent().getStringExtra("USERNAME");
+
+        txtResult.setText("Welcome, " + name + "!");
+
+        btnBack.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
+    }
+}
+
+
+
+
+pg 8 Design an Android application to create a menu with 5 options, the
+selected option should appear in the text box.
+
+
+activity_main.xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/txtOption"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Selected option will appear here"
+        android:textSize="20sp"
+        android:textStyle="bold"/>
+</LinearLayout>
+menu_main.xml
+res/menu/menu_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- TEXT ONLY MENU ITEMS -->
+    <item
+        android:id="@+id/menu_text1"
+        android:title="Profile"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/menu_text2"
+        android:title="Settings"
+        app:showAsAction="never"/>
+
+<!-- ICON MENU ITEMS -->  // For Icon 1,2,3-Prepare icon images(.png), copy and paste into re/drawable Copy it
+    <item
+        android:id="@+id/menu_icon1"
+        android:title="Home"
+        android:icon="@drawable/ic_home"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/menu_icon2"
+        android:title="Search"
+        android:icon="@drawable/ic_search"
+        app:showAsAction="never"/>
+
+    <item
+        android:id="@+id/menu_icon3"
+        android:title="Help"
+        android:icon="@drawable/ic_help"
+        app:showAsAction="never"/>
+
+</menu>
+
+MainActivity.java
+import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    TextView txtOption;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        txtOption = findViewById(R.id.txtOption);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+
+        switch (item.getItemId()) {
+
+            case R.id.menu_text1:
+                txtOption.setText("Profile selected");
+                return true;
+
+            case R.id.menu_text2:
+                txtOption.setText("Settings selected");
+                return true;
+
+            case R.id.menu_icon1:
+                txtOption.setText("Home selected");
+                return true;
+
+            case R.id.menu_icon2:
+                txtOption.setText("Search selected");
+                return true;
+
+            case R.id.menu_icon3:
+                txtOption.setText("Help selected");
+                return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+}
+  
+
+
+
+pg 9  Design an Android application to display changes in XML Layout.
+Use Button, Radio Button, Edit text
+
+
+activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- EditText -->
+    <EditText
+        android:id="@+id/etName"
+        android:hint="Enter Your Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <!-- RadioGroup -->
+    <RadioGroup
+        android:id="@+id/radioGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RadioButton
+            android:id="@+id/rbMale"
+            android:text="Male"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <RadioButton
+            android:id="@+id/rbFemale"
+            android:text="Female"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </RadioGroup>
+
+    <!-- Button -->
+    <Button
+        android:id="@+id/btnSubmit"
+        android:text="Submit"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <!-- TextView to display result -->
+    <TextView
+        android:id="@+id/tvResult"
+        android:text="Result will appear here"
+        android:textSize="18sp"
+        android:padding="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+MainActivity.java
+package com.example.layoutchangeapp;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText etName;
+    RadioGroup radioGroup;
+    Button btnSubmit;
+    TextView tvResult;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etName = findViewById(R.id.etName);
+        radioGroup = findViewById(R.id.radioGroup);
+        btnSubmit = findViewById(R.id.btnSubmit);
+        tvResult = findViewById(R.id.tvResult);
+
+        btnSubmit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                String name = etName.getText().toString();
+
+                int selectedId = radioGroup.getCheckedRadioButtonId();
+
+                if(name.isEmpty() || selectedId == -1) {
+                    Toast.makeText(MainActivity.this,
+                            "Please enter name and select gender",
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                RadioButton selectedRadioButton =
+                        findViewById(selectedId);
+
+                String gender = selectedRadioButton.getText().toString();
+
+                tvResult.setText("Hello " + name + "\nGender: " + gender);
+            }
+        });
+    }
+}
+
+
+pg 10 Design an Android application to create login page to verify the
+username and password.
+
+activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:id="@+id/etUsername"
+        android:hint="Enter Username"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/etPassword"
+        android:hint="Enter Password"
+        android:inputType="textPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnLogin"
+        android:text="Login"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+Mainactivity.java
+package com.example.loginapp;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText etUsername, etPassword;
+    Button btnLogin;
+
+    // Hardcoded credentials
+    String correctUsername = "admin";
+    String correctPassword = "1234";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        etUsername = findViewById(R.id.etUsername);
+        etPassword = findViewById(R.id.etPassword);
+        btnLogin = findViewById(R.id.btnLogin);
+
+        btnLogin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                String username = etUsername.getText().toString();
+                String password = etPassword.getText().toString();
+
+                if(username.equals(correctUsername) && password.equals(correctPassword)) {
+                    Toast.makeText(MainActivity.this,
+                            "Login Successful", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(MainActivity.this,
+                            "Invalid Username or Password", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+}
+
+
+
+pg 11 Design an Android application to Read and Write data in SQLite
+database
+
+
+Step 1: Open Android Studio->Create a New Project->Select Empty Activity->Choose Java as language->Click Finish
+Step2: Create a Database Helper Class->Right click on package name->Click New → Java Class->Name it: DBHelper
+
+DBhelper.java
+package com.example.sqliteapp;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class DBHelper extends SQLiteOpenHelper {
+
+    private static final String DATABASE_NAME = "StudentDB";
+    private static final int DATABASE_VERSION = 1;
+
+    private static final String TABLE_NAME = "students";
+    private static final String COL_ID = "id";
+    private static final String COL_NAME = "name";
+    private static final String COL_MARKS = "marks";
+
+    public DBHelper(Context context) {
+        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        String CREATE_TABLE = "CREATE TABLE " + TABLE_NAME +
+                "(" +
+                COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT," +
+                COL_NAME + " TEXT," +
+                COL_MARKS + " TEXT" +
+                ")";
+        db.execSQL(CREATE_TABLE);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
+        onCreate(db);
+    }
+
+    // Insert Data
+    public boolean insertData(String name, String marks) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_NAME, name);
+        values.put(COL_MARKS, marks);
+
+        long result = db.insert(TABLE_NAME, null, values);
+        return result != -1;
+    }
+
+    // Read Data
+    public Cursor getAllData() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT * FROM " + TABLE_NAME, null);
+    }
+}
+
+activity_main.xml
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:id="@+id/etName"
+        android:hint="Enter Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/etMarks"
+        android:hint="Enter Marks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnInsert"
+        android:text="Insert"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btnView"
+        android:text="View Data"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+MainActivity.Java
+
+package com.example.sqliteapp;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.database.Cursor;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+import android.app.AlertDialog;
+
+public class MainActivity extends AppCompatActivity {
+
+    DBHelper db;
+    EditText etName, etMarks;
+    Button btnInsert, btnView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        db = new DBHelper(this);
+
+        etName = findViewById(R.id.etName);
+        etMarks = findViewById(R.id.etMarks);
+        btnInsert = findViewById(R.id.btnInsert);
+        btnView = findViewById(R.id.btnView);
+
+        btnInsert.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                boolean inserted = db.insertData(
+                        etName.getText().toString(),
+                        etMarks.getText().toString()
+                );
+
+                if (inserted)
+                    Toast.makeText(MainActivity.this, "Data Inserted", Toast.LENGTH_SHORT).show();
+                else
+                    Toast.makeText(MainActivity.this, "Insert Failed", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        btnView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Cursor res = db.getAllData();
+                if (res.getCount() == 0) {
+                    showMessage("Error", "No Data Found");
+                    return;
+                }
+
+                StringBuilder buffer = new StringBuilder();
+                while (res.moveToNext()) {
+                    buffer.append("ID: " + res.getString(0) + "\n");
+                    buffer.append("Name: " + res.getString(1) + "\n");
+                    buffer.append("Marks: " + res.getString(2) + "\n\n");
+                }
+
+                showMessage("Student Data", buffer.toString());
+            }
+        });
+    }
+
+    public void showMessage(String title, String message) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setCancelable(true);
+        builder.setTitle(title);
+        builder.setMessage(message);
+        builder.show();
+    }
+}
+
+
+pg 12 Design an Android application for Calculator to perform all the basic
+operations
+
+activity_main.xml
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <EditText
+        android:id="@+id/num1"
+        android:hint="Enter First Number"
+        android:inputType="numberDecimal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/num2"
+        android:hint="Enter Second Number"
+        android:inputType="numberDecimal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/add"
+        android:text="Add"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/sub"
+        android:text="Subtract"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/mul"
+        android:text="Multiply"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/div"
+        android:text="Divide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:id="@+id/result"
+        android:text="Result"
+        android:textSize="20sp"
+        android:padding="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+</LinearLayout>
+
+
+Main Activity.java
+package com.example.calculatorapp;
+
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class MainActivity extends AppCompatActivity {
+
+    EditText num1, num2;
+    Button add, sub, mul, div;
+    TextView result;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        num1 = findViewById(R.id.num1);
+        num2 = findViewById(R.id.num2);
+        add = findViewById(R.id.add);
+        sub = findViewById(R.id.sub);
+        mul = findViewById(R.id.mul);
+        div = findViewById(R.id.div);
+        result = findViewById(R.id.result);
+
+        add.setOnClickListener(v -> calculate('+'));
+        sub.setOnClickListener(v -> calculate('-'));
+        mul.setOnClickListener(v -> calculate('*'));
+        div.setOnClickListener(v -> calculate('/'));
+    }
+
+    private void calculate(char operator) {
+
+        if (num1.getText().toString().isEmpty() ||
+            num2.getText().toString().isEmpty()) {
+
+            Toast.makeText(this, "Enter both numbers", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        double n1 = Double.parseDouble(num1.getText().toString());
+        double n2 = Double.parseDouble(num2.getText().toString());
+        double res = 0;
+
+        switch (operator) {
+            case '+':
+                res = n1 + n2;
+                break;
+            case '-':
+                res = n1 - n2;
+                break;
+            case '*':
+                res = n1 * n2;
+                break;
+            case '/':
+                if (n2 != 0)
+                    res = n1 / n2;
+                else {
+                    Toast.makeText(this, "Cannot divide by zero", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                break;
+        }
+
+        result.setText("Result: " + res);
+    }
+}
